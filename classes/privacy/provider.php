@@ -24,6 +24,7 @@
  */
 
 namespace mod_journal\privacy;
+
 defined('MOODLE_INTERNAL') || die();
 
 use context;

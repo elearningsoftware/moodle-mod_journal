@@ -224,6 +224,26 @@ jobs:
           MOODLE_BRANCH: ${{ matrix.moodle-branch }}
           MUSTACHE_IGNORE_NAMES: 'mobile_*.mustache'
 
+      - name: Fix legacy Moodle XML control-character pattern
+        # Older core branches contain a malformed hex escape that newer PCRE versions reject.
+        # Correct the test checkout so backup/restore tests run without suppressing errors.
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('moodle/backup/util/xml/xml_writer.class.php')
+          if not path.is_file():
+              path = Path('moodle/public/backup/util/xml/xml_writer.class.php')
+          source = path.read_text()
+          old = r'/[\x-\x8\xb-\xc\xe-\x1f\x7f]/is'
+          new = r'/[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f]/is'
+          if old in source:
+              path.write_text(source.replace(old, new))
+              print('Corrected the legacy core XML control-character pattern.')
+          else:
+              print('Core XML control-character pattern does not need correction.')
+          PY
+
       - name: PHP Lint
         if: ${{ always() }}
         run: moodle-plugin-ci phplint

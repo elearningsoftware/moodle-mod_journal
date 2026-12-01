@@ -21,6 +21,7 @@
  * @copyright 1999 onwards Martin Dougiamas  {@link http://moodle.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace mod_journal\task;
 
 defined('MOODLE_INTERNAL') || die();
@@ -145,7 +146,8 @@ class cron_task extends \core\task\scheduled_task {
                 $postsubject = get_string('mailsubject', 'journal') . ': ' . $journalinfo->journal;
                 $posttext = get_string("journalmail", "journal", $journalinfo);
 
-                if ($user->mailformat == 1) {  // HTML.
+                if ($user->mailformat == 1) {
+                    // HTML.
                     $posthtml = get_string("journalmailhtml", "journal", $journalinfo);
                 } else {
                     $posthtml = "";
