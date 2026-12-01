@@ -273,6 +273,8 @@ class mobile {
             'courseid' => $courseid,
             // The entry is kept as it is if it is saved unchanged, see mod_journal_set_text.
             'format' => FORMAT_PLAIN,
+            'name' => format_string($journal->name),
+            'intro' => format_module_intro('journal', $journal, $cm->id),
             'canedit' => $canadd && $journalopen,
             'text_plain' => '',
             'journalid' => $journal->id, // The mod_journal_set_text web service expects the journal instance ID.

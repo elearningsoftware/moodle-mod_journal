@@ -22,6 +22,7 @@
     Variables required for this template:
       * cmid: Course module ID, used to build the form id and links.
       * name: Activity name shown in the card title.
+      * intro: Formatted activity description (HTML).
       * text_plain: Prefill text for the textarea.
       * canedit: Boolean; controls whether the editing form is displayed.
       * journalid: Sent as a hidden field in the form.
@@ -36,7 +37,7 @@
       * studentpic, studentname, teacherpic, teachername
       * feedback_plain, feedbacktext, feedbackdate, grade
       * timemodified, attempt, rawscore, maxscore, duration
-      * completionicon, successicon, reporturl, intro
+      * completionicon, successicon, reporturl
       * submissions: Array of submission objects (see example JSON in the template).
 
     Example context (json):
@@ -97,6 +98,11 @@
             <ion-card-title>{{name}}</ion-card-title>
         </ion-card-header>
         <ion-card-content>
+            {{#intro}}
+                <div class="ion-margin-bottom">
+                    <core-format-text text="{{intro}}" component="mod_journal" component-id="{{cmid}}"></core-format-text>
+                </div>
+            {{/intro}}
             <h3 style="margin-top: 0;">{{#str}}startoredit, mod_journal{{/str}}</h3>
             {{#info}}<p><i>{{info}}</i></p>{{/info}}
             {{#wordlimit}}<p><i>{{wordlimit}}</i></p>{{/wordlimit}}
