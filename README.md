@@ -12,6 +12,7 @@ The Journal activity allows teachers to obtain student feedback or reflections o
 *   **Simple Interface:** A single page for students to write and refine their entry.
 *   **Private:** Entries are visible only to the student and the teacher.
 *   **Grading & Feedback:** Teachers can grade entries and provide feedback, all at once or one entry at a time, and filter the entries that need grading.
+*   **Collapsible Entries:** Teachers can collapse and expand individual participants on the report page.
 *   **Time Constraints:** Set opening and closing times, shown in the calendar and on the timeline, or availability windows (days/weeks) in weekly courses.
 *   **Word Limits:** Set a minimum and a maximum number of words for entries.
 *   **Reminders:** Students who have not written an entry can be reminded before the journal closes.

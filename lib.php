@@ -931,17 +931,15 @@ function journal_print_user_entry($course, $user, $entry, $teachers, $grades, $c
     $context = context_module::instance($cmid);
 
     $entryid = 'entry-' . $user->id;
-    // PR Change: Added 'table-reboot' class for Moodle 5.0 compatibility.
-    // Also kept 'journaluserentry' for specific styling.
     $content = html_writer::start_div('journaluserentrywrapper');
-    $content .= html_writer::start_tag('table', ['class' => 'journaluserentry table-reboot mb-1', 'id' => $entryid]);
+    // Native disclosure controls work with both Bootstrap versions and without JavaScript.
+    $content .= html_writer::start_tag('details', ['class' => 'journalentry', 'open' => 'open']);
 
-    // User picture and fullname row.
-    $content .= html_writer::start_tag('tr');
-    $content .= html_writer::tag(
-        'td',
+    // Keep the participant and grading status visible when the entry is collapsed.
+    $content .= html_writer::start_tag('summary', ['class' => 'journalentryheading']);
+    $content .= html_writer::span(
         $OUTPUT->user_picture($user, ['courseid' => $course->id, 'alttext' => true]),
-        ['class' => 'userpix']
+        'userpix'
     );
 
     $userfullname = html_writer::tag('strong', fullname($user));
@@ -966,8 +964,9 @@ function journal_print_user_entry($course, $user, $entry, $teachers, $grades, $c
             );
         }
     }
-    $content .= html_writer::tag('td', $userfullname, ['class' => 'userfullname']);
-    $content .= html_writer::end_tag('tr');
+    $content .= html_writer::span($userfullname, 'userfullname');
+    $content .= html_writer::end_tag('summary');
+    $content .= html_writer::start_tag('table', ['class' => 'journaluserentry table-reboot mb-1', 'id' => $entryid]);
 
     // Entry content row.
     $content .= html_writer::start_tag('tr');
@@ -1182,6 +1181,7 @@ function journal_print_user_entry($course, $user, $entry, $teachers, $grades, $c
     }
 
     $content .= html_writer::end_tag('table');
+    $content .= html_writer::end_tag('details');
     $content .= html_writer::end_div();
 
     echo $content;

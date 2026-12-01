@@ -20,6 +20,8 @@ Supports Moodle 4.0 to 5.3.
   notifying teachers every time an entry is saved.
 - The report page shows 20 users per page by default, with a choice of
   10, 50, 100 or all.
+- Teachers can collapse and expand individual participants on the report
+  page, keeping their name, grading status and last-edit time visible.
 
 ### Fixes
 - Students see a grade of 0 on the journal page and in the mobile app,
