@@ -20,6 +20,7 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/mod/journal/lib.php');
 require_once($CFG->libdir . '/gradelib.php');
+require_once($CFG->libdir . '/filelib.php');
 require_once($CFG->libdir . '/weblib.php');
 
 /**
@@ -33,6 +34,28 @@ require_once($CFG->libdir . '/weblib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class mobile {
+    /**
+     * Format the description with file URLs that can be authenticated by the app.
+     *
+     * @param \stdClass $journal Journal instance
+     * @param int $cmid Course module ID
+     * @return string Formatted description
+     */
+    private static function format_intro(\stdClass $journal, int $cmid): string {
+        $journal = clone $journal;
+        $context = \context_module::instance($cmid);
+        $journal->intro = file_rewrite_pluginfile_urls(
+            $journal->intro,
+            'webservice/pluginfile.php',
+            $context->id,
+            'mod_journal',
+            'intro',
+            null
+        );
+
+        return format_module_intro('journal', $journal, $cmid);
+    }
+
     /**
      * Returns the template and data for the main course view in the mobile app.
      *
@@ -66,7 +89,7 @@ class mobile {
             'cmid' => $cmid,
             'courseid' => $courseid,
             'journalid' => $journal->id,
-            'intro' => format_module_intro('journal', $journal, $cm->id),
+            'intro' => self::format_intro($journal, $cm->id),
             'name' => format_string($journal->name),
             'userid' => $USER->id,
             'format' => FORMAT_HTML,
@@ -274,7 +297,7 @@ class mobile {
             // The entry is kept as it is if it is saved unchanged, see mod_journal_set_text.
             'format' => FORMAT_PLAIN,
             'name' => format_string($journal->name),
-            'intro' => format_module_intro('journal', $journal, $cm->id),
+            'intro' => self::format_intro($journal, $cm->id),
             'canedit' => $canadd && $journalopen,
             'text_plain' => '',
             'journalid' => $journal->id, // The mod_journal_set_text web service expects the journal instance ID.

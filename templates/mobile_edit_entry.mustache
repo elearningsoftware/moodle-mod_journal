@@ -146,6 +146,7 @@
                         expand="block"
                         core-site-plugins-call-ws
                         name="mod_journal_set_text"
+                        [preSets]="{getFromCache: false, saveToCache: false}"
                         form="journal-entry-form-{{cmid}}"
                         successMessage="{{#str}}changessaved, mod_journal{{/str}}"
                         goBackOnSuccess="true">

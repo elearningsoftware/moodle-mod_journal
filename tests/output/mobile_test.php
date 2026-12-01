@@ -51,6 +51,48 @@ final class mobile_test extends \advanced_testcase {
     }
 
     /**
+     * Both views keep description formatting and use token-authenticated URLs for embedded files.
+     *
+     * @covers ::mobile_course_view
+     * @covers ::mobile_entry_edit
+     */
+    public function test_description_files_use_webservice_urls(): void {
+        global $CFG, $PAGE;
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $student = $generator->create_and_enrol($course, 'student');
+        $journal = $generator->create_module('journal', [
+            'course' => $course->id,
+            'intro' => '<p>Reflect on <strong>your learning</strong>.</p>' .
+                '<img src="@@PLUGINFILE@@/prompt.svg" alt="Reflection prompt">',
+            'introformat' => FORMAT_HTML,
+        ]);
+        $context = \context_module::instance($journal->cmid);
+        get_file_storage()->create_file_from_string([
+            'contextid' => $context->id,
+            'component' => 'mod_journal',
+            'filearea' => 'intro',
+            'itemid' => 0,
+            'filepath' => '/',
+            'filename' => 'prompt.svg',
+        ], '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"></svg>');
+
+        $this->setUser($student);
+        foreach (['mobile_course_view', 'mobile_entry_edit'] as $method) {
+            $PAGE = new moodle_page();
+            $result = mobile::$method(['cmid' => $journal->cmid, 'courseid' => $course->id]);
+            $html = html_entity_decode($result['templates'][0]['html'], ENT_QUOTES);
+            $this->assertStringContainsString('<strong>your learning</strong>', $html);
+            $this->assertStringContainsString(
+                $CFG->wwwroot . '/webservice/pluginfile.php/' . $context->id . '/mod_journal/intro/prompt.svg',
+                $html
+            );
+            $this->assertStringNotContainsString($CFG->wwwroot . '/pluginfile.php/', $html);
+            $this->assertStringNotContainsString('@@PLUGINFILE@@', $html);
+        }
+    }
+
+    /**
      * A grade of 0 is shown to the student, even without feedback text.
      *
      * @covers ::mobile_course_view

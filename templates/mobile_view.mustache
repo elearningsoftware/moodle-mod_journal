@@ -190,6 +190,7 @@
                             expand="block"
                             core-site-plugins-call-ws
                             name="mod_journal_save_feedback"
+                            [preSets]="{getFromCache: false, saveToCache: false}"
                             form="journal-feedback-{{entryid}}"
                             successMessage="{{#str}}changessaved, mod_journal{{/str}}"
                             refreshOnSuccess="true">
@@ -265,6 +266,7 @@
                         title="{{#str}}startoredit, mod_journal{{/str}}"
                         component="mod_journal"
                         method="mobile_entry_edit"
+                        [preSets]="{getFromCache: false, saveToCache: false}"
                         [args]="{cmid: {{cmid}}, courseid: {{courseid}}}">
                         {{#str}}startoredit, mod_journal{{/str}}
                     </ion-button>
