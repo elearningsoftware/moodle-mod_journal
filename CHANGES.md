@@ -1,5 +1,27 @@
 # Changes
 
+## 5.6.0 (2026-12-02)
+
+Supports Moodle 4.0 to 5.3.
+
+### New features
+- Teachers can collapse and expand individual participants on the report
+  page, keeping their name, grading status and last-edit time visible.
+- The mobile entry editor shows the journal name and activity description,
+  so students can refer to the question while writing their response.
+
+### Fixes
+- Images in the activity description load correctly in the mobile app,
+  both on the activity page and in the entry editor.
+- Reopening the mobile entry editor shows the latest saved response.
+  Saving feedback in the app also bypasses cached web service responses.
+
+### For developers
+- Tests for overridden grades set up the page and enrol the users before
+  rendering feedback.
+- Coding standards fixes and a CI workaround for a legacy Moodle XML
+  pattern keep validation working across the supported Moodle versions.
+
 ## 5.5.0 (2026-10-24)
 
 Supports Moodle 4.0 to 5.3.
@@ -20,8 +42,6 @@ Supports Moodle 4.0 to 5.3.
   notifying teachers every time an entry is saved.
 - The report page shows 20 users per page by default, with a choice of
   10, 50, 100 or all.
-- Teachers can collapse and expand individual participants on the report
-  page, keeping their name, grading status and last-edit time visible.
 
 ### Fixes
 - Students see a grade of 0 on the journal page and in the mobile app,
